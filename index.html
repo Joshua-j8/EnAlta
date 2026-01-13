@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Diario EnAlta</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f0f1a;
+            color: #ffffff;
+        }
+
+      header {
+    height: 60vh;
+    min-height: 380px;
+
+    background: 
+        linear-gradient(
+            rgba(15,15,26,0.7),
+            rgba(15,15,26,0.85)
+        ),
+        url("EnAlta.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    position: relative; /* clave */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+header::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 120px;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(15,15,26,0),
+        #0f0f1a
+    );
+}
+@media (max-width: 768px) {
+    header::after {
+        height: 70px;
+    }
+}
+
+
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 1px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            max-width: 600px;
+        }
+
+        section {
+            padding: 60px 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+        }
+
+        .card {
+            background: #1c1c2e;
+            padding: 1px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: #26263d;
+        }
+
+        .card h3 {
+            color: #b88cff;
+        }
+
+        .card p {
+            display: none;
+            margin-top: 10px;
+            font-size: 0.95em;
+            line-height: 1;
+        }
+
+        .card.active p {
+            display: block;
+        }
+
+        .contacto {
+            text-align: center;
+            background: #16162a;
+            padding: 50px 20px;
+        }
+
+        .contacto a {
+            display: inline-block;
+            margin: 10px;
+            padding: 15px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: white;
+            background: #6a00ff;
+            transition: background 0.3s;
+        }
+
+        .contacto a:hover {
+            background: #8f4cff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9em;
+            background: #0b0b16;
+            color: #aaa;
+        }
+
+        .full-section {
+    min-height: auto;              /* ya no ocupa toda la pantalla */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;            /* menos aire */
+}
+
+.section-content {
+    max-width: 700px;
+    width: 100%;
+    text-align: center;
+}
+
+.section-content h2 {
+    color: #b88cff;
+    margin-bottom: 12px;           /* menos separación */
+    font-size: 1.8em;
+}
+
+.section-content p {
+    font-size: 1em;
+    line-height: 1.6;
+    color: #ddd;
+}
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.2em;
+    }
+
+    header p {
+        font-size: 1em;
+    }
+
+    .cards {
+        gap: 15px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .section-content h2 {
+        font-size: 1.5em;
+    }
+
+    .section-content p {
+        font-size: 0.95em;
+    }
+
+    .contacto a {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+.fade-separator {
+    height: 80px;
+    background: linear-gradient(
+        to bottom,
+        rgba(15,15,26,0),
+        #0f0f1a
+    );
+}
+@media (max-width: 768px) {
+    .fade-separator {
+        height: 50px;
+    }
+}
+.fade-separator {
+    height: 120px;
+    background: linear-gradient(
+        to bottom,
+        rgba(15,15,26,0),
+        rgba(15,15,26,0.6),
+        #0f0f1a
+    );
+}
+
+
+    </style>
+</head>
+
+<body>
+
+    <!-- PRESENTACIÓN PRINCIPAL -->
+    <header>
+        
+
+        <h1>Diario EnAlta</h1>
+        <p>
+            Bienvenido. Acá vas a encontrar información clara, ordenada y fácil de entender
+            sobre lo que hago y lo que ofrezco.
+        </p>
+        <div class="fade-separator"></div>
+    </header>
+
+    <!-- SECCIÓN DE ELEMENTOS -->
+    <section>
+        <h2 style="text-align:center; margin-bottom:40px;">Información</h2>
+
+        <div class="cards">
+
+    <a href="#quien-soy" class="card button-card">
+        <h3>¿Quién soy?</h3>
+        <p>Conocé más sobre mí</p>
+    </a>
+
+    <a href="#que-hago" class="card button-card">
+        <h3>¿Qué hago?</h3>
+        <p>Mis actividades y servicios</p>
+    </a>
+
+    <a href="#detalles" class="card button-card">
+        <h3>Detalles y especificaciones</h3>
+        <p>Información técnica y datos clave</p>
+    </a>
+
+    <a href="#proyectos" class="card button-card">
+        <h3>Proyectos</h3>
+        <p>Trabajos y experiencias</p>
+    </a>
+
+    <a href="#habilidades" class="card button-card">
+        <h3>Habilidades</h3>
+        <p>Lo que sé hacer</p>
+    </a>
+
+    <a href="#objetivos" class="card button-card">
+        <h3>Objetivos</h3>
+        <p>Hacia dónde voy</p>
+    </a>
+
+</div>
+
+    </section>
+<section id="quien-soy" class="full-section">
+    <div class="section-content">
+        <h2>¿Quién soy?</h2>
+        <p>
+            Acá hablás de vos. Quién sos, qué te gusta,
+            qué te define o qué querés mostrar.
+        </p>
+    </div>
+</section>
+
+<section id="que-hago" class="full-section">
+    <div class="section-content">
+        <h2>¿Qué hago?</h2>
+        <p>
+            Explicá a qué te dedicás, qué actividades realizás
+            o qué ofrecés.
+        </p>
+    </div>
+</section>
+
+<section id="detalles" class="full-section">
+    <div class="section-content">
+        <h2>Detalles y especificaciones</h2>
+        <p>
+            Información técnica, procesos, herramientas
+            o datos importantes.
+        </p>
+    </div>
+</section>
+
+<section id="proyectos" class="full-section">
+    <div class="section-content">
+        <h2>Proyectos</h2>
+        <p>
+            Proyectos realizados, ideas futuras
+            o trabajos destacados.
+        </p>
+    </div>
+</section>
+
+<section id="habilidades" class="full-section">
+    <div class="section-content">
+        <h2>Habilidades</h2>
+        <p>
+            Programación, diseño, edición,
+            trabajo en equipo, etc.
+        </p>
+    </div>
+</section>
+
+<section id="objetivos" class="full-section">
+    <div class="section-content">
+        <h2>Objetivos</h2>
+        <p>
+            Metas a corto y largo plazo
+            y hacia dónde apuntás.
+        </p>
+    </div>
+</section>
+
+    <!-- CONTACTO -->
+    <div class="contacto">
+        <h2>Contacto</h2>
+
+        <!-- Teléfono / WhatsApp -->
+        <a href="https://wa.me/2617156953" target="_blank">
+            📞 Contactar por WhatsApp
+        </a>
+
+        <!-- Correo -->
+        <a href="mailto:correo@ejemplo.com">
+            ✉️ Enviar correo
+        </a>
+    </div>
+
+    <footer>
+        © 2026 - Diario EnAlta
+    </footer>
+
+    <script>
+        function toggleCard(card) {
+            card.classList.toggle("active");
+        }
+    </script>
+
+</body>
+</html>
